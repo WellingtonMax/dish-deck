@@ -2,7 +2,7 @@
 
 **Restaurant menu and catalog API · Node.js / TypeScript / Express / MongoDB**
 
-DishDeck is a historical backend learning project for managing restaurant product categories and products. It includes a MongoDB data model, request validation, and a JWT-based login flow. The project is maintained here as an **educational code sample**, not a production deployment.
+DishDeck is a portfolio API for restaurant menus and product catalogs. It demonstrates authenticated CRUD workflows, MongoDB data modeling, request validation and a JWT-based login flow with Node.js, TypeScript and Express.
 
 ## What you can inspect
 
@@ -41,7 +41,7 @@ Where required, the API expects a bearer token in the `Authorization` header. Se
 
 ## Security and maintenance notes
 
-This is **not production-ready**. In particular, the registration handler currently accepts a `role` field from the request body, which should not be trusted for real permission assignment. Before deployment, review authorization across all routes, input validation, token/session lifecycle, error handling, secrets, dependency versions, integration tests, and database configuration. The source has not been revalidated against current production security standards in this documentation update.
+Registration assigns the default `user` role on the server; clients cannot choose their own role. This repository is a portfolio sample rather than a deployed production service. Before production use, review authorization across all routes, input validation, token/session lifecycle, error handling, secrets, dependency versions, integration tests and database configuration.
 
 Use `.env.example` as a template only; never commit real credentials. The local `.env` is ignored by Git.
 

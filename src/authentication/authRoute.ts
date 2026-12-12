@@ -7,11 +7,17 @@ const router: Router = Router();
 
 router.post('/register', async (req: Request, res: Response, next: NextFunction) => {
   try {
-    const { email, password, name, role } = req.body;
+    const { email, password, name } = req.body;
     const hashedPassword: string = await bcrypt.hash(password, 10);
-    const user: UserModel = new User({ email, password: hashedPassword, name, role });
+    // Roles are assigned by the server, never trusted from the request body.
+    const user: UserModel = new User({ email, password: hashedPassword, name, role: 'user' });
     const result: UserModel = await user.save();
-    res.status(201).json(result);
+    res.status(201).json({
+      id: result._id,
+      email: result.email,
+      name: result.name,
+      role: result.role,
+    });
   } catch (err) {
     next(err);
   }
